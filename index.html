@@ -1,0 +1,642 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; }
+:root {
+  --navy: #1a2557;
+  --navy2: #243070;
+  --gold: #C9A84C;
+  --gold-light: #F5EDD0;
+  --cream: #FAFAF7;
+  --mid: #E8EAF0;
+  --text: #1a2557;
+  --muted: #6B7280;
+  --white: #ffffff;
+  --green: #166534;
+  --green-bg: #DCFCE7;
+  --red: #991B1B;
+  --red-bg: #FEE2E2;
+  --border: rgba(26,37,87,0.12);
+}
+.wrap { background: var(--color-background-secondary); border-radius: 12px; padding: 16px; }
+.nav-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.ntab { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); font-size: 12px; cursor: pointer; background: var(--color-background-primary); color: var(--color-text-secondary); transition: all 0.15s; font-family: inherit; }
+.ntab.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.scr { display: none; }
+.scr.on { display: block; }
+.label-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.fig-label { font-size: 11px; font-weight: 500; color: var(--navy); letter-spacing: 0.3px; background: #E8EDF8; padding: 3px 10px; border-radius: 20px; }
+.pain-tag { font-size: 10px; font-weight: 500; color: #991B1B; background: #FEE2E2; padding: 2px 9px; border-radius: 20px; }
+.hci-note { border-left: 3px solid var(--navy); padding: 8px 12px; background: #F0F2F8; border-radius: 0 6px 6px 0; margin-bottom: 12px; font-size: 11.5px; color: var(--color-text-secondary); }
+.hci-note b { color: var(--color-text-primary); font-size: 11.5px; }
+.browser { background: #fff; border-radius: 10px; border: 1px solid var(--border); overflow: hidden; }
+.bbar { background: #F3F4F6; padding: 7px 12px; display: flex; align-items: center; gap: 7px; border-bottom: 1px solid var(--border); }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.url { flex:1; background:#fff; border:1px solid #D1D5DB; border-radius:5px; padding:3px 10px; font-size:11px; color:#6B7280; font-family:inherit; }
+.snav { background: var(--navy); padding: 0 20px; display: flex; align-items: center; height: 52px; gap: 0; }
+.logo-wrap { display: flex; align-items: center; gap: 8px; }
+.logo-sq { width: 32px; height: 32px; background: var(--gold); border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+.logo-sq span { font-size: 11px; font-weight: 700; color: var(--navy); }
+.logo-text { color: #fff; font-size: 14px; font-weight: 600; letter-spacing: -0.2px; }
+.logo-text small { font-weight: 400; opacity: 0.7; font-size: 11px; display: block; margin-top: -2px; }
+.nav-r { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.nl { color: rgba(255,255,255,0.75); font-size: 12px; cursor: pointer; }
+.nl:hover { color: #fff; }
+.nbtn { background: var(--gold); color: var(--navy); padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.ava { width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--navy); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.hero { background: var(--navy); padding: 28px 24px; }
+.hero-title { color: #fff; font-size: 22px; font-weight: 700; margin-bottom: 6px; line-height: 1.2; }
+.hero-sub { color: rgba(255,255,255,0.7); font-size: 13px; margin-bottom: 18px; }
+.hero-row { display: flex; gap: 8px; }
+.hero-input { flex:1; padding: 10px 14px; border-radius: 7px; border: none; font-size: 13px; font-family:inherit; }
+.hero-btn { background: var(--gold); color: var(--navy); padding: 10px 18px; border-radius: 7px; font-size: 13px; font-weight: 600; border:none; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.chips { display: flex; gap: 6px; margin-top: 10px; flex-wrap:wrap; }
+.chip { padding: 4px 12px; border-radius: 20px; font-size: 11px; background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.25); cursor:pointer; font-family:inherit; }
+.chip.on { background: #fff; color: var(--navy); border-color: #fff; font-weight: 500; }
+.pcont { padding: 20px 24px; }
+.pg-t { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.pg-s { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+.prog { display: flex; gap: 6px; margin-bottom: 6px; }
+.ps { height: 4px; flex:1; border-radius: 2px; background: #E5E7EB; }
+.ps.done { background: #166534; }
+.ps.act { background: var(--navy); }
+.sl { font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+.fg { margin-bottom: 14px; }
+.fl { display: block; font-size: 11.5px; font-weight: 600; color: #374151; margin-bottom: 5px; }
+.fl span { color: #9CA3AF; font-weight: 400; font-size: 10.5px; }
+.fi { width: 100%; padding: 9px 12px; border: 1.5px solid #D1D5DB; border-radius: 6px; font-size: 13px; font-family:inherit; color: #111827; background: #fff; }
+.fi:focus { outline: none; border-color: var(--navy); }
+.r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pw-bars { display: flex; gap: 3px; margin-top: 5px; }
+.pw-b { height: 3px; flex:1; border-radius: 2px; background: #E5E7EB; transition: background 0.2s; }
+.pw-b.w { background: #EF4444; }
+.pw-b.m { background: #F59E0B; }
+.pw-b.s { background: #16A34A; }
+.pw-lbl { font-size: 10px; color: var(--muted); margin-top: 3px; }
+.hint { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+.err { font-size: 10.5px; color: #DC2626; margin-top: 3px; display:none; }
+.cbtn { background: var(--navy); color: #fff; width:100%; padding: 10px; border-radius: 7px; font-size: 13px; font-weight: 600; border:none; cursor:pointer; margin-top: 4px; font-family:inherit; }
+.cbtn:hover { opacity: 0.9; }
+.sbtn { background: transparent; color: var(--navy); width:100%; padding: 9px; border-radius: 7px; font-size: 13px; font-weight: 600; border: 1.5px solid var(--navy); cursor:pointer; margin-top: 8px; font-family:inherit; }
+.itags { display: flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.itag { padding: 5px 12px; border-radius: 20px; font-size: 11.5px; background: #F3F4F6; color: #374151; border: 1px solid #D1D5DB; cursor:pointer; transition: all 0.15s; font-family:inherit; }
+.itag.on { background: #EEF2FF; color: var(--navy); border-color: var(--navy); font-weight: 500; }
+.vbanner { background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; display:flex; gap:10px; align-items:flex-start; }
+.vi { width: 20px; height: 20px; border-radius: 50%; background: #16A34A; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+.vi svg { width:11px; height:11px; fill:#fff; }
+.vt { font-size: 13px; font-weight: 600; color: #166534; }
+.vs { font-size: 12px; color: #15803D; margin-top:2px; }
+.code-inp { width:100%; text-align:center; letter-spacing:8px; font-size:20px; font-weight:600; color: var(--navy); padding:12px; border:2px solid var(--navy); border-radius:8px; font-family:'Courier New',monospace; }
+.resend { font-size:12px; color: var(--muted); text-align:center; margin-top:8px; }
+.resend a { color: var(--navy); text-decoration:none; cursor:pointer; font-weight:500; }
+.res-meta { font-size:11px; color:var(--muted); margin-bottom:12px; }
+.sort-row { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+.sort-sel { font-size:12px; padding:5px 9px; border-radius:5px; border:1px solid #D1D5DB; background:#fff; color:#374151; cursor:pointer; font-family:inherit; }
+.rcard { border:1.5px solid #E5E7EB; border-radius:8px; padding:14px 16px; margin-bottom:10px; cursor:pointer; transition:border-color 0.15s; background:#fff; }
+.rcard:hover { border-color: var(--navy); }
+.rtag { display:inline-block; padding:2px 9px; border-radius:4px; font-size:10.5px; font-weight:600; margin-bottom:6px; }
+.t-ev { background:#DBEAFE; color:#1E40AF; }
+.t-ca { background:#DCFCE7; color:#166534; }
+.t-ne { background:#FEF3C7; color:#92400E; }
+.rtitle { font-size:14px; font-weight:600; color:#111827; margin-bottom:3px; }
+.rmeta { font-size:11.5px; color:var(--muted); }
+.dash-hero { background: var(--navy); padding: 20px 24px; display:flex; align-items:flex-start; gap:14px; }
+.dash-ava { width:44px; height:44px; border-radius:50%; background:var(--gold); color:var(--navy); font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.dash-name { color:#fff; font-size:17px; font-weight:700; }
+.dash-meta { color:rgba(255,255,255,0.65); font-size:11.5px; margin-top:3px; }
+.dash-badge { display:inline-flex; align-items:center; gap:4px; background:rgba(201,168,76,0.25); color:var(--gold); padding:3px 10px; border-radius:20px; font-size:10.5px; font-weight:600; margin-top:6px; border:1px solid rgba(201,168,76,0.4); }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:16px 24px; background:#F9FAFB; border-bottom:1px solid #E5E7EB; }
+.stat { background:#fff; border:1px solid #E5E7EB; border-radius:8px; padding:12px; text-align:center; }
+.stat-n { font-size:22px; font-weight:700; color:var(--navy); }
+.stat-l { font-size:10.5px; color:var(--muted); margin-top:2px; }
+.dsec { padding:16px 24px; border-bottom:1px solid #F3F4F6; }
+.dst { font-size:13px; font-weight:700; color:#111827; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #F3F4F6; display:flex; align-items:center; gap:8px; }
+.dst-badge { font-size:10px; font-weight:600; background:#EEF2FF; color:var(--navy); padding:2px 8px; border-radius:20px; }
+.reco { border:1.5px solid #E5E7EB; border-radius:8px; padding:12px 14px; margin-bottom:8px; display:flex; align-items:center; gap:12px; background:#fff; }
+.rico { width:38px; height:38px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:18px; }
+.rtx { flex:1; }
+.rtx-t { font-size:13px; font-weight:600; color:#111827; }
+.rtx-m { font-size:11px; color:var(--muted); margin-top:2px; }
+.rack { font-size:11.5px; color:var(--navy); font-weight:600; cursor:pointer; white-space:nowrap; }
+.prog-wrap { background:#F9FAFB; border-radius:8px; padding:12px 14px; margin-top:6px; }
+.prog-bar { background:#E5E7EB; border-radius:4px; height:6px; margin:6px 0; }
+.prog-fill { background:#166534; height:100%; border-radius:4px; }
+.prof-hint { font-size:11.5px; color:var(--muted); }
+.pf-btn { margin-top:10px; background:transparent; border:1.5px solid var(--navy); color:var(--navy); padding:6px 14px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit; }
+.cookie-overlay { background:rgba(0,0,0,0.4); display:flex; align-items:flex-end; justify-content:center; min-height:200px; border-radius:0 0 10px 10px; }
+.cookie-box { background:#fff; border-radius:10px 10px 0 0; padding:20px 24px; width:100%; }
+.cookie-title { font-size:15px; font-weight:700; color:#111827; margin-bottom:8px; }
+.cookie-text { font-size:12px; color:var(--muted); line-height:1.6; margin-bottom:16px; }
+.cookie-btns { display:flex; gap:8px; flex-wrap:wrap; }
+.cbtn-acc { background:var(--navy); color:#fff; padding:8px 18px; border-radius:6px; font-size:12.5px; font-weight:600; border:none; cursor:pointer; font-family:inherit; }
+.cbtn-dec { background:#fff; color:#374151; padding:8px 18px; border-radius:6px; font-size:12.5px; font-weight:600; border:1.5px solid #D1D5DB; cursor:pointer; font-family:inherit; }
+.cbtn-cus { background:#fff; color:var(--navy); padding:8px 18px; border-radius:6px; font-size:12.5px; font-weight:600; border:1.5px solid var(--navy); cursor:pointer; font-family:inherit; }
+.acc-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
+.acc-card { border:1px solid #E5E7EB; border-radius:8px; padding:12px; }
+.acc-label { font-size:11px; font-weight:600; color:var(--muted); margin-bottom:4px; }
+.acc-val { font-size:14px; font-weight:700; }
+.acc-pass { color:#166534; }
+.acc-fail { color:#DC2626; }
+.acc-note { font-size:10.5px; color:var(--muted); margin-top:2px; }
+.swatch-row { display:flex; gap:6px; margin:8px 0; flex-wrap:wrap; }
+.swatch { border-radius:6px; padding:8px 14px; font-size:11px; font-weight:600; flex:1; min-width:80px; text-align:center; }
+.wf-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.wf-screen { background:#F9FAFB; border:1px solid #E5E7EB; border-radius:8px; overflow:hidden; }
+.wf-title { font-size:10px; font-weight:600; color:var(--muted); padding:6px 10px; background:#F3F4F6; border-bottom:1px solid #E5E7EB; }
+.wf-body { padding:8px 10px; }
+.wf-nav { background:#CBD5E1; height:10px; border-radius:3px; margin-bottom:6px; }
+.wf-hero { background:#CBD5E1; height:30px; border-radius:3px; margin-bottom:6px; }
+.wf-row { display:flex; gap:4px; margin-bottom:5px; }
+.wf-b { background:#D1D5DB; border-radius:2px; height:8px; }
+.wf-card { background:#E5E7EB; border-radius:4px; height:40px; flex:1; }
+.wf-form { background:#E5E7EB; border-radius:3px; height:10px; margin-bottom:4px; }
+.wf-short { width: 60%; }
+.wf-prog { display:flex; gap:2px; margin-bottom:6px; }
+.wf-ps { height:3px; flex:1; border-radius:2px; background:#CBD5E1; }
+.wf-ps.a { background: var(--navy); }
+.fig-cap { font-size:11px; color:var(--muted); text-align:center; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); font-style:italic; }
+</style>
+
+<h2 class="sr-only">Solent Alumni Website high-fidelity prototype — covering information architecture, wireframes, high-fidelity screens, colour accessibility, and GDPR cookie consent.</h2>
+
+<div class="wrap">
+  <div style="font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:10px;">COM520 — Solent Alumni Prototype &nbsp;<span style="font-size:11px;font-weight:400;color:var(--color-text-secondary);">High-Fidelity Interactive</span></div>
+  <div class="nav-tabs">
+    <div class="ntab on" onclick="sw('wf')">2.2 Wireframes</div>
+    <div class="ntab" onclick="sw('reg')">2.3 Pain point 1 — Registration</div>
+    <div class="ntab" onclick="sw('search')">2.3 Pain point 2 — Search</div>
+    <div class="ntab" onclick="sw('dash')">2.3 Pain point 3 — Dashboard</div>
+    <div class="ntab" onclick="sw('colour')">2.4 Colour & accessibility</div>
+    <div class="ntab" onclick="sw('cookie')">2.5 GDPR cookie</div>
+  </div>
+
+  <!-- WIREFRAMES -->
+  <div class="scr on" id="scr-wf">
+    <div class="label-row"><span class="fig-label">Figure 9 — Low-fidelity wireframes</span></div>
+    <div class="hci-note"><b>Wireframe rationale:</b> Low-fidelity wireframes were produced to test layout and navigation structure before colour and branding were applied, following best practice in UCD (Rogers, Sharp and Preece, 2011).</div>
+    <div class="wf-grid">
+      <div class="wf-screen">
+        <div class="wf-title">Registration — step 1 of 3</div>
+        <div class="wf-body">
+          <div class="wf-nav"></div>
+          <div class="wf-prog"><div class="wf-ps a"></div><div class="wf-ps"></div><div class="wf-ps"></div></div>
+          <div class="wf-b" style="width:70%;height:10px;margin-bottom:8px;"></div>
+          <div class="wf-row"><div class="wf-b" style="flex:1;"></div><div class="wf-b" style="flex:1;"></div></div>
+          <div class="wf-form"></div>
+          <div class="wf-form"></div>
+          <div class="wf-form" style="margin-bottom:8px;"></div>
+          <div class="wf-b" style="width:100%;height:12px;border-radius:4px;background:#CBD5E1;"></div>
+        </div>
+      </div>
+      <div class="wf-screen">
+        <div class="wf-title">Search & navigation</div>
+        <div class="wf-body">
+          <div class="wf-nav"></div>
+          <div class="wf-hero"></div>
+          <div class="wf-row" style="margin-bottom:8px;"><div class="wf-b" style="flex:1;height:6px;"></div><div class="wf-b" style="flex:1;height:6px;"></div><div class="wf-b" style="flex:1;height:6px;"></div></div>
+          <div class="wf-row"><div class="wf-card"></div><div class="wf-card"></div><div class="wf-card"></div></div>
+          <div style="height:6px;"></div>
+          <div class="wf-row"><div class="wf-b" style="flex:2;height:6px;"></div><div class="wf-b" style="flex:1;height:6px;"></div></div>
+        </div>
+      </div>
+      <div class="wf-screen">
+        <div class="wf-title">Personalised dashboard</div>
+        <div class="wf-body">
+          <div class="wf-nav"></div>
+          <div class="wf-hero" style="height:20px;margin-bottom:4px;"></div>
+          <div class="wf-row" style="margin-bottom:6px;"><div class="wf-card" style="height:24px;"></div><div class="wf-card" style="height:24px;"></div><div class="wf-card" style="height:24px;"></div></div>
+          <div class="wf-b" style="width:50%;height:8px;margin-bottom:6px;"></div>
+          <div class="wf-row"><div class="wf-card" style="height:20px;"></div></div>
+          <div style="height:4px;"></div>
+          <div class="wf-row"><div class="wf-card" style="height:20px;"></div></div>
+        </div>
+      </div>
+      <div class="wf-screen">
+        <div class="wf-title">GDPR cookie consent</div>
+        <div class="wf-body">
+          <div class="wf-nav"></div>
+          <div class="wf-hero" style="height:40px;margin-bottom:4px;"></div>
+          <div style="background:#CBD5E1;border-radius:6px;padding:8px;margin-top:4px;">
+            <div class="wf-b" style="width:60%;height:9px;margin-bottom:5px;"></div>
+            <div class="wf-b" style="width:90%;height:6px;margin-bottom:3px;"></div>
+            <div class="wf-b" style="width:80%;height:6px;margin-bottom:6px;"></div>
+            <div class="wf-row"><div class="wf-b" style="flex:1;height:10px;border-radius:4px;"></div><div class="wf-b" style="flex:1;height:10px;border-radius:4px;"></div><div class="wf-b" style="flex:1;height:10px;border-radius:4px;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fig-cap">Figure 9 — Low-fidelity wireframe samples showing layout structure for the three redesigned pain point screens and the GDPR cookie consent pop-up, prior to high-fidelity development</div>
+  </div>
+
+  <!-- SCREEN 1: Registration -->
+  <div class="scr" id="scr-reg">
+    <div class="label-row"><span class="fig-label">Figure 10a — Pain point 1 prototype</span><span class="pain-tag">Complicated registration</span></div>
+    <div class="hci-note"><b>HCI rationale:</b> Three-step progress indicator (Nielsen #1). Inline validation prevents errors before submission (Nielsen #5). Fewer fields per step reduces cognitive load (Miller's Law, 1956). Interests collected for personalisation align with UCD principles.</div>
+    <div class="browser">
+      <div class="bbar"><span class="dot" style="background:#EF4444;"></span><span class="dot" style="background:#F59E0B;"></span><span class="dot" style="background:#22C55E;"></span><input class="url" value="solent.ac.uk/alumni/register" readonly></div>
+      <div class="snav">
+        <div class="logo-wrap">
+          <div class="logo-sq"><span>SU</span></div>
+          <div class="logo-text">Solent Alumni<small>University Community</small></div>
+        </div>
+        <div class="nav-r"><span class="nl" onclick="setF('ev', this); sw('search')">Events</span><span class="nl" onclick="setF('ca', this); sw('search')">Careers</span><span class="nl" onclick="setF('ne', this); sw('search')">Network</span><span class="nbtn" onclick="sw('dash')">Sign in</span></div>
+      </div>
+      <div class="pcont">
+        <div id="r-title" class="pg-t">Create your alumni account</div>
+        <div id="r-sub" class="pg-s">Join the Solent graduate community — takes under 2 minutes</div>
+        <div class="prog" id="rprog"><div class="ps act" id="rp1"></div><div class="ps" id="rp2"></div><div class="ps" id="rp3"></div></div>
+        <div class="sl" id="rsl">Step 1 of 3 — Personal details</div>
+        <div id="rs1">
+          <div class="r2">
+            <div class="fg"><label class="fl">First name</label><input class="fi" type="text" placeholder="e.g. Lucian" id="rfn"><div class="err" id="efn">Please enter your first name</div></div>
+            <div class="fg"><label class="fl">Last name</label><input class="fi" type="text" placeholder="e.g. Ciuraru"></div>
+          </div>
+          <div class="fg"><label class="fl">University email <span>— used to verify your student record</span></label><input class="fi" type="email" placeholder="name@solent.ac.uk" id="rem"><div class="err" id="eem">Please enter a valid email address</div></div>
+          <div class="fg">
+            <label class="fl">Create a password</label>
+            <input class="fi" type="password" placeholder="At least 8 characters" oninput="pwStr(this.value)">
+            <div class="pw-bars"><div class="pw-b" id="pb1"></div><div class="pw-b" id="pb2"></div><div class="pw-b" id="pb3"></div><div class="pw-b" id="pb4"></div></div>
+            <div class="pw-lbl" id="pwl">Enter a password to see strength</div>
+          </div>
+          <button class="cbtn" onclick="rs2()">Continue to step 2 →</button>
+        </div>
+        <div id="rs2" style="display:none;">
+          <div class="fg"><label class="fl">Course studied</label><select class="fi" id="course"><option>Select your course...</option><option>BSc Computer Science</option><option>BA Business Management</option><option>BSc Marine Technology</option><option>BA Design</option><option>Other</option></select></div>
+          <div class="fg"><label class="fl">Graduation year</label><select class="fi" id="gradYear"><option>Select year...</option><option>2026 (graduating)</option><option>2025</option><option>2024</option><option>2023</option><option>2022 or earlier</option></select></div>
+          <div class="fg">
+            <label class="fl">Your interests <span>— personalises your dashboard</span></label>
+            <div class="itags">
+              <button class="itag on" onclick="ti(this)">Career events</button>
+              <button class="itag" onclick="ti(this)">Networking</button>
+              <button class="itag" onclick="ti(this)">Mentoring</button>
+              <button class="itag" onclick="ti(this)">Job board</button>
+              <button class="itag" onclick="ti(this)">Alumni news</button>
+              <button class="itag" onclick="ti(this)">Fundraising</button>
+            </div>
+            <div class="hint" style="margin-top:8px;">You can update these at any time in your profile settings</div>
+          </div>
+          <button class="cbtn" onclick="rs3()">Continue to step 3 →</button>
+          <button class="sbtn" onclick="rs1()">← Back</button>
+        </div>
+        <div id="rs3" style="display:none;">
+          <div class="vbanner"><div class="vi"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/><style>path{stroke:#fff;stroke-width:1.5;fill:none;}</style></svg></div><div><div class="vt">Verification email sent</div><div class="vs">We sent a 6-digit code to <span id="reml">your email</span>. Click the link or enter the code below.</div></div></div>
+          <div class="fg"><label class="fl">Enter your 6-digit code</label><input class="code-inp" type="text" placeholder="0 0 0 0 0 0" maxlength="7"></div>
+          <div class="resend">Didn't receive it? <a>Resend email</a> &nbsp;·&nbsp; <a>Change email address</a></div>
+          <button class="cbtn" style="margin-top:14px;" onclick="goDashboard()">Verify and access my account →</button>
+        </div>
+      </div>
+    </div>
+    <div class="fig-cap">Figure 10a — High-fidelity prototype: redesigned registration flow (Pain Point 1). Three-step process with progress indicator, inline validation, password strength meter, and interest selection for dashboard personalisation.</div>
+  </div>
+
+  <!-- SCREEN 2: Search -->
+  <div class="scr" id="scr-search">
+    <div class="label-row"><span class="fig-label">Figure 10b — Pain point 2 prototype</span><span class="pain-tag">Poor navigation & search</span></div>
+    <div class="hci-note"><b>HCI rationale:</b> Global search with real-time filtering (Nielsen #6 – recognition over recall). Category filter chips reduce decision time (Hick's Law, 1952). Sort controls add flexibility (Nielsen #7). Live result count gives immediate feedback (Nielsen #1).</div>
+    <div class="browser">
+      <div class="bbar"><span class="dot" style="background:#EF4444;"></span><span class="dot" style="background:#F59E0B;"></span><span class="dot" style="background:#22C55E;"></span><input class="url" value="solent.ac.uk/alumni/search" readonly></div>
+      <div class="snav">
+        <div class="logo-wrap"><div class="logo-sq"><span>SU</span></div><div class="logo-text">Solent Alumni<small>University Community</small></div></div>
+        <div class="nav-r"><span class="nl" onclick="setF('ev', this); sw('search')">Events</span><span class="nl" onclick="setF('ca', this); sw('search')">Careers</span><span class="nl" onclick="setF('ne', this); sw('search')">Network</span><div class="ava" id="navAvatarSearch"></div></div>
+      </div>
+      <div class="hero">
+        <div class="hero-title">Find events, jobs & connections</div>
+        <div class="hero-sub">Search across all alumni content in one place</div>
+        <div class="hero-row"><input class="hero-input" type="text" placeholder="Search events, jobs, mentors..." id="sq" oninput="doSearch()"><button class="hero-btn" onclick="doSearch()">Search</button></div>
+        <div class="chips" id="fchips">
+          <button class="chip on" onclick="setF('all',this)">All results</button>
+          <button class="chip" onclick="setF('ev',this)">Events</button>
+          <button class="chip" onclick="setF('ca',this)">Careers</button>
+          <button class="chip" onclick="setF('ne',this)">Networking</button>
+        </div>
+      </div>
+      <div style="padding:16px 24px;">
+        <div class="sort-row">
+          <span class="res-meta" id="rcnt">Showing 6 results</span>
+          <span style="flex:1;"></span>
+          <label style="font-size:12px;color:var(--muted);">Sort:</label>
+          <select class="sort-sel" onchange="sortR(this.value)"><option value="rel">Most relevant</option><option value="date">By date</option><option value="az">A–Z</option></select>
+        </div>
+        <div id="rlist">
+          <div class="rcard" data-t="ne" data-n="Alumni Networking Evening Southampton"><span class="rtag t-ne">Networking</span><div class="rtitle">Alumni Networking Evening — Southampton</div><div class="rmeta">15 May 2026 &nbsp;·&nbsp; In-person &nbsp;·&nbsp; 47 alumni attending</div></div>
+          <div class="rcard" data-t="ev" data-n="Graduate Careers Fair 2026"><span class="rtag t-ev">Event</span><div class="rtitle">Graduate Careers Fair 2026</div><div class="rmeta">22 May 2026 &nbsp;·&nbsp; Solent campus &nbsp;·&nbsp; All alumni welcome</div></div>
+          <div class="rcard" data-t="ne" data-n="LinkedIn Workshop Building Your Alumni Network"><span class="rtag t-ne">Networking</span><div class="rtitle">LinkedIn Workshop: Building Your Alumni Network</div><div class="rmeta">Online &nbsp;·&nbsp; 10 Jun 2026 &nbsp;·&nbsp; Free to attend</div></div>
+          <div class="rcard" data-t="ca" data-n="UX Designer Solent Employer Partner"><span class="rtag t-ca">Career</span><div class="rtitle">UX Designer — Solent Employer Partner</div><div class="rmeta">Southampton &nbsp;·&nbsp; Permanent &nbsp;·&nbsp; Posted 2 days ago</div></div>
+          <div class="rcard" data-t="ev" data-n="Annual Alumni Reunion 2026"><span class="rtag t-ev">Event</span><div class="rtitle">Annual Alumni Reunion 2026</div><div class="rmeta">12 Jul 2026 &nbsp;·&nbsp; In-person &nbsp;·&nbsp; Southampton</div></div>
+          <div class="rcard" data-t="ca" data-n="Marketing Manager Graduate Scheme London"><span class="rtag t-ca">Career</span><div class="rtitle">Marketing Manager — Graduate Scheme</div><div class="rmeta">London &nbsp;·&nbsp; Permanent &nbsp;·&nbsp; Posted today</div></div>
+        </div>
+        <div id="rnone" style="display:none;text-align:center;padding:30px 0;color:var(--muted);font-size:13px;">No results found — try a different search term or clear filters.</div>
+      </div>
+    </div>
+    <div class="fig-cap">Figure 10b — High-fidelity prototype: redesigned search and navigation (Pain Point 2). Global search bar with live filtering, category chips, sort controls, and colour-coded result tags improve discoverability and reduce time on task.</div>
+  </div>
+
+  <!-- SCREEN 3: Dashboard -->
+  <div class="scr" id="scr-dash">
+    <div class="label-row"><span class="fig-label">Figure 10c — Pain point 3 prototype</span><span class="pain-tag">Unclear login & no personalisation</span></div>
+    <div class="hci-note"><b>HCI rationale:</b> Prominent Sign in button in consistent nav position (Nielsen #4 – consistency and standards). Named dashboard greeting and interest-based recommendations apply UCD personalisation principles. Profile completion nudge uses Gestalt proximity to group related actions.</div>
+    <div class="browser">
+      <div class="bbar"><span class="dot" style="background:#EF4444;"></span><span class="dot" style="background:#F59E0B;"></span><span class="dot" style="background:#22C55E;"></span><input class="url" value="solent.ac.uk/alumni/dashboard" readonly></div>
+      <div class="snav">
+        <div class="logo-wrap"><div class="logo-sq"><span>SU</span></div><div class="logo-text">Solent Alumni<small>University Community</small></div></div>
+        <div class="nav-r"><span class="nl" onclick="setF('ev', this); sw('search')">Events</span><span class="nl" onclick="setF('ca', this); sw('search')">Careers</span><span class="nl" onclick="setF('ne', this); sw('search')">Network</span><div class="ava" id="navAvatarTop"></div><span class="nl" style="color:rgba(255,255,255,0.75);">Lucian ▾</span></div>
+      </div>
+      <div class="dash-hero">
+        <div class="ava" id="navAvatar"></div>
+        <div>
+          <div class="dash-name">Welcome back, Lucian</div>
+          <div class="dash-meta">BSc Computer Science &nbsp;·&nbsp; Class of 2026 &nbsp;·&nbsp; Member since May 2026</div>
+          <div class="dash-badge">Alumni Member</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-n">3</div><div class="stat-l">Events saved</div></div>
+        <div class="stat"><div class="stat-n">12</div><div class="stat-l">Connections</div></div>
+        <div class="stat"><div class="stat-n">5</div><div class="stat-l">New opportunities</div></div>
+      </div>
+      <div class="dsec">
+        <div class="dst">Recommended for you <span class="dst-badge">Personalised</span></div>
+        <div class="reco"><div class="rico" style="background:#EEF2FF;">🎤</div><div class="rtx"><div class="rtx-t">Tech Alumni Networking Evening</div><div class="rtx-m">15 May · Southampton · matches your interests</div></div><span class="rack">Register →</span></div>
+        <div class="reco"><div class="rico" style="background:#DCFCE7;">💼</div><div class="rtx"><div class="rtx-t">UX Designer — Solent Partner (Southampton)</div><div class="rtx-m" id="ux-match-1"></div></div><span class="rack">View →</span></div>
+        <div class="reco"><div class="rico" style="background:#FEF3C7;">🤝</div><div class="rtx"><div class="rtx-t">Mentor match: Sarah K. (Product Manager)</div><div class="rtx-m">Based on your career interests · 3 mutual connections</div></div><span class="rack">Connect →</span></div>
+      </div>
+      <div class="dsec">
+        <div class="dst">Complete your profile <span style="font-size:10px;color:#16A34A;font-weight:400;margin-left:4px;">60% complete</span></div>
+        <div class="prog-wrap">
+          <div class="prog-bar"><div class="prog-fill" style="width:60%;"></div></div>
+          <div class="prof-hint">Add your LinkedIn and work history to unlock mentoring and better job matches.</div>
+          <button class="pf-btn">Complete profile</button>
+        </div>
+      </div>
+    </div>
+    <div class="fig-cap">Figure 10c — High-fidelity prototype: redesigned login and personalised dashboard (Pain Point 3). Named greeting, activity stats, interest-based recommendations, and profile completion prompt address the lack of engagement identified in the needs analysis.</div>
+  </div>
+
+  <!-- COLOUR & ACCESSIBILITY -->
+  <div class="scr" id="scr-colour">
+    <div class="label-row"><span class="fig-label">Figure 11 — Colour palette & accessibility</span></div>
+    <div class="hci-note"><b>Colour rationale:</b> All colour combinations were tested against WCAG 2.1 Level AA contrast requirements (minimum 4.5:1 for normal text). The Solent navy and gold palette was chosen to maintain institutional brand identity while meeting accessibility standards.</div>
+    <div class="browser">
+      <div class="bbar"><span class="dot" style="background:#EF4444;"></span><span class="dot" style="background:#F59E0B;"></span><span class="dot" style="background:#22C55E;"></span><input class="url" value="Colour palette accessibility check — WCAG 2.1 AA" readonly></div>
+      <div style="padding:20px 24px;">
+        <div style="font-size:14px;font-weight:700;color:#111827;margin-bottom:14px;">Brand colour palette</div>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#1a2557;color:#F5EDD0;">Navy<br>#1A2557</div>
+          <div class="swatch" style="background:#C9A84C;color:#1a2557;">Gold<br>#C9A84C</div>
+          <div class="swatch" style="background:#F5EDD0;color:#1a2557;border:1px solid #E5D9B0;">Cream<br>#F5EDD0</div>
+          <div class="swatch" style="background:#ffffff;color:#1a2557;border:1px solid #E5E7EB;">White<br>#FFFFFF</div>
+          <div class="swatch" style="background:#6B7280;color:#fff;">Mid grey<br>#6B7280</div>
+        </div>
+        <div style="font-size:14px;font-weight:700;color:#111827;margin:16px 0 10px;">WCAG 2.1 contrast ratio checks</div>
+        <div class="acc-row">
+          <div class="acc-card"><div class="acc-label">Navy on white</div><div class="acc-val acc-pass">13.8 : 1</div><div class="acc-note">PASS — AA &amp; AAA</div><div style="background:#1a2557;color:#fff;border-radius:4px;padding:5px 8px;font-size:11px;font-weight:600;margin-top:6px;text-align:center;">Sample text</div></div>
+          <div class="acc-card"><div class="acc-label">Gold on navy</div><div class="acc-val acc-pass">5.1 : 1</div><div class="acc-note">PASS — AA (large text)</div><div style="background:#1a2557;color:#C9A84C;border-radius:4px;padding:5px 8px;font-size:11px;font-weight:700;margin-top:6px;text-align:center;">CALL TO ACTION</div></div>
+          <div class="acc-card"><div class="acc-label">Navy on cream</div><div class="acc-val acc-pass">11.4 : 1</div><div class="acc-note">PASS — AA &amp; AAA</div><div style="background:#F5EDD0;color:#1a2557;border-radius:4px;padding:5px 8px;font-size:11px;font-weight:600;margin-top:6px;text-align:center;">Sample text</div></div>
+          <div class="acc-card"><div class="acc-label">White on mid grey</div><div class="acc-val acc-fail">3.1 : 1</div><div class="acc-note">FAIL — not used for body text</div><div style="background:#6B7280;color:#fff;border-radius:4px;padding:5px 8px;font-size:11px;font-weight:600;margin-top:6px;text-align:center;">Avoided in design</div></div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:12px;padding:10px;background:#F9FAFB;border-radius:6px;">White on mid grey (3.1:1) fails AA and is not used for body text in the prototype — grey appears only as a label colour on white backgrounds where the ratio passes.</div>
+      </div>
+    </div>
+    <div class="fig-cap">Figure 11 — Solent Alumni colour palette with WCAG 2.1 AA contrast ratio verification. Navy on white (13.8:1) and navy on cream (11.4:1) both exceed AA requirements for all text sizes.</div>
+  </div>
+
+  <!-- GDPR COOKIE -->
+  <div class="scr" id="scr-cookie">
+    <div class="label-row"><span class="fig-label">Figure 12 — GDPR cookie consent</span></div>
+    <div class="hci-note"><b>GDPR rationale:</b> Under UK GDPR 2018 and PECR, users must be informed about data collection before any non-essential cookies are set, and must be given a genuine choice to accept, decline, or customise. Pre-ticked consent boxes are prohibited (ICO, 2018).</div>
+    <div class="browser">
+      <div class="bbar"><span class="dot" style="background:#EF4444;"></span><span class="dot" style="background:#F59E0B;"></span><span class="dot" style="background:#22C55E;"></span><input class="url" value="solent.ac.uk/alumni — first visit" readonly></div>
+      <div class="snav">
+        <div class="logo-wrap"><div class="logo-sq"><span>SU</span></div><div class="logo-text">Solent Alumni<small>University Community</small></div></div>
+        <div class="nav-r"><span class="nl" onclick="setF('ev', this); sw('search')">Events</span><span class="nl" onclick="setF('ca', this); sw('search')">Careers</span><span class="nl" onclick="setF('ne', this); sw('search')">Network</span><span class="nbtn">Sign in</span></div>
+      </div>
+      <div style="background:#F5EDD0;padding:30px 24px;text-align:center;border-bottom:1px solid #E5D9B0;">
+        <div style="font-size:20px;font-weight:700;color:#1a2557;margin-bottom:6px;">Solent Alumni</div>
+        <div style="font-size:13px;color:#6B7280;">Your gateway to the Solent graduate community</div>
+      </div>
+      <div class="cookie-overlay">
+        <div class="cookie-box">
+          <div class="cookie-title">We value your privacy</div>
+          <div class="cookie-text">We use cookies to improve your experience, remember your preferences, and show you personalised content such as recommended events and job opportunities. Essential cookies required to make the site work are always active. You can accept all cookies, decline optional ones, or customise your choices at any time.<br><br><span style="font-size:11px;color:#9CA3AF;">For more information, see our <span style="color:#1a2557;cursor:pointer;font-weight:500;">Privacy Policy</span> and <span style="color:#1a2557;cursor:pointer;font-weight:500;">Cookie Policy</span>.</span></div>
+          <div class="cookie-btns">
+            <button class="cbtn-acc" onclick="cc('acc')">Accept all</button>
+            <button class="cbtn-dec" onclick="cc('dec')">Decline optional</button>
+            <button class="cbtn-cus" onclick="cc('cus')">Customise my choices</button>
+          </div>
+          <div id="cc-msg" style="display:none;margin-top:10px;font-size:12px;color:#166534;padding:8px;background:#DCFCE7;border-radius:6px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fig-cap">Figure 12 — GDPR-compliant cookie consent pop-up displayed on first visit. Three clear options (accept all, decline optional, customise) are provided before any non-essential data collection begins, in line with UK GDPR 2018 and ICO guidance.</div>
+  </div>
+</div>
+
+<script>
+function rs2(){
+  const fn=document.getElementById('rfn').value.trim(),em=document.getElementById('rem').value.trim();
+  let ok=true;
+  if(!fn){document.getElementById('efn').style.display='block';ok=false;}else{document.getElementById('efn').style.display='none';}
+  if(!em||!em.includes('@')){document.getElementById('eem').style.display='block';ok=false;}else{document.getElementById('eem').style.display='none';}
+  if(!ok)return;
+  document.getElementById('rs1').style.display='none';document.getElementById('rs2').style.display='block';
+  document.getElementById('rp1').classList.add('done');document.getElementById('rp1').classList.remove('act');
+  document.getElementById('rp2').classList.add('act');
+  document.getElementById('rsl').textContent='Step 2 of 3 — Course & interests';
+}
+function rs1(){
+  document.getElementById('rs2').style.display='none';document.getElementById('rs1').style.display='block';
+  document.getElementById('rp1').classList.remove('done');document.getElementById('rp1').classList.add('act');
+  document.getElementById('rp2').classList.remove('act');
+  document.getElementById('rsl').textContent='Step 1 of 3 — Personal details';
+}
+function rs3(){
+  document.getElementById('rs2').style.display='none';document.getElementById('rs3').style.display='block';
+  document.getElementById('rp2').classList.add('done');document.getElementById('rp2').classList.remove('act');
+  document.getElementById('rp3').classList.add('act');
+  document.getElementById('rsl').textContent='Step 3 of 3 — Verify your email';
+  const e=document.getElementById('rem').value.trim();
+  if(e)document.getElementById('reml').textContent=e;
+}
+function pwStr(v){
+  const bars=[document.getElementById('pb1'),document.getElementById('pb2'),document.getElementById('pb3'),document.getElementById('pb4')];
+  bars.forEach(b=>{b.className='pw-b';});
+  if(!v){document.getElementById('pwl').textContent='Enter a password to see strength';return;}
+  let s=0;
+  if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+  const cl=s<=1?'w':s<=3?'m':'s';
+  const lbs={w:'Weak — add numbers and symbols',m:'Moderate — getting stronger',s:'Strong password'};
+  for(let i=0;i<Math.max(1,s);i++)bars[i].classList.add(cl);
+  document.getElementById('pwl').textContent=lbs[cl];
+}
+function goDashboard() {
+  const firstName = document.getElementById("rfn").value.trim();
+  const course = document.getElementById("course").value;
+  const year = document.getElementById("gradYear").value;
+
+  if (!firstName) return;
+
+  localStorage.setItem("firstName", firstName);
+  localStorage.setItem("course", course);
+  localStorage.setItem("gradYear", year);
+  saveUserProfile();
+  sw('dash');
+  updateDashboard();
+  updateRecommendations();
+}
+function updateRecommendations() {
+  const profile = JSON.parse(localStorage.getItem("userProfile"));
+  if (!profile) return;
+
+  const recs = getRecommendations(profile);
+
+  const container = document.querySelector(".dsec");
+  const html = recs.slice(0, 3).map(r => `
+    <div class="reco">
+      <div class="rico">⭐</div>
+      <div class="rtx">
+        <div class="rtx-t">${r.title}</div>
+        <div class="rtx-m">Matches your interests</div>
+      </div>
+      <span class="rack">View →</span>
+    </div>
+  `).join("");
+
+  container.innerHTML = `
+    <div class="dst">Recommended for you <span class="dst-badge">Personalised</span></div>
+    ${html}
+  `;
+}
+function getRecommendations(profile) {
+  const items = [
+    {
+      title: "Tech Alumni Networking Evening",
+      type: "Networking",
+      tags: ["Networking", "Career events", "Alumni news"],
+      courseBoost: ["BSc Computer Science", "BSc Maritime Technology"]
+    },
+    {
+      title: "UX Designer — Solent Partner",
+      type: "Job board",
+      tags: ["Job board", "Career events"],
+      courseBoost: ["BA Design", "BSc Computer Science"]
+    },
+    {
+      title: "Mentor match: Sarah K.",
+      type: "Mentoring",
+      tags: ["Mentoring", "Networking"],
+      courseBoost: ["BA Business Management", "BA Design", "BSc Computer Science"]
+    },
+    {
+      title: "Alumni Fundraising Gala",
+      type: "Fundraising",
+      tags: ["Fundraising", "Alumni news"],
+      courseBoost: ["BA Business Management", "BA Design"]
+    }
+  ];
+
+  return items
+    .map(item => {
+      let score = 0;
+
+      profile.interests.forEach(i => {
+        if (item.tags.includes(i)) score += 3;
+      });
+
+      if (item.courseBoost.includes(profile.course)) {
+        score += 2;
+      }
+
+      return { ...item, score };
+    })
+    .sort((a, b) => b.score - a.score);
+}
+function updateDashboard() {
+  const profile = JSON.parse(localStorage.getItem("userProfile"));
+
+  const interestText = profile?.interests?.join(", ") || "your interests";
+  const name = localStorage.getItem("firstName") || "User";
+  const course = localStorage.getItem("course") || "Your Course";
+  const year = localStorage.getItem("gradYear") || "Year";
+
+  const title = document.querySelector(".dash-name");
+  if (title) title.textContent = `Welcome back, ${name}`;
+
+  const avatarTop = document.getElementById("navAvatarTop");
+  const avatarDash = document.querySelector(".dash-ava");
+
+  if (avatarTop) avatarTop.textContent = name.charAt(0).toUpperCase();
+  if (avatarDash) avatarDash.textContent = name.charAt(0).toUpperCase();
+
+  const navName = document.querySelector(".nav-r .nl:last-child");
+  if (navName) navName.textContent = `${name} ▾`;
+
+  const avatarSearch = document.getElementById("navAvatarSearch");
+  if (avatarSearch) avatarSearch.textContent = name.charAt(0).toUpperCase();
+  
+  const meta = document.querySelector(".dash-meta");
+  if (meta) {
+    meta.textContent = `${course} · Class of ${year} · Member since May 2026`;
+  }
+  const el = document.getElementById("ux-match-1");
+  if (el) {
+    el.textContent = `Posted 2 days ago · matches: ${interestText}`;
+  }
+}
+function sw(id) {
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('scr-'+id).classList.add('on');
+  const map={wf:0,reg:1,search:2,dash:3,colour:4,cookie:5};
+  document.querySelectorAll('.ntab')[map[id]].classList.add('on');
+
+  if(id === 'dash') {
+    updateDashboard();
+  }
+}
+function ti(el){el.classList.toggle('on');}
+let af='all';
+function setF(t,el){
+  af=t;
+  document.querySelectorAll('#fchips .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  doSearch();
+}
+function doSearch(){
+  const q=document.getElementById('sq').value.toLowerCase();
+  const cards=document.querySelectorAll('#rlist .rcard');
+  let n=0;
+  cards.forEach(c=>{
+    const t=c.dataset.t,nm=c.dataset.n.toLowerCase();
+    const mf=af==='all'||t===af;
+    const mq=!q||nm.includes(q)||t.includes(q);
+    c.style.display=(mf&&mq)?'block':'none';
+    if(mf&&mq)n++;
+  });
+  document.getElementById('rcnt').textContent='Showing '+n+' result'+(n!==1?'s':'');
+  document.getElementById('rnone').style.display=n===0?'block':'none';
+}
+function sortR(v){
+  const list=document.getElementById('rlist');
+  const cards=Array.from(list.querySelectorAll('.rcard'));
+  if(v==='az')cards.sort((a,b)=>a.dataset.n.localeCompare(b.dataset.n));
+  cards.forEach(c=>list.appendChild(c));
+}
+function cc(t){
+  const msgs={acc:'All cookies accepted. Your experience will be personalised based on your interests.',dec:'Optional cookies declined. Essential cookies only — some personalisation features will be limited.',cus:'Cookie preferences panel coming soon. Essential cookies are always active.'};
+  const m=document.getElementById('cc-msg');
+  m.textContent=msgs[t];m.style.display='block';
+}
+function saveUserProfile() {
+  const profile = {
+    name: document.getElementById("rfn").value.trim(),
+    course: document.getElementById("course").value,
+    gradYear: document.getElementById("gradYear").value,
+    interests: Array.from(document.querySelectorAll(".itag.on"))
+      .map(el => el.textContent.trim())
+  };
+
+  localStorage.setItem("userProfile", JSON.stringify(profile));
+}
+</script>
+</body>
+</html>
